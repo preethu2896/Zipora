@@ -19,3 +19,7 @@ playwright-report/
 /public/heic/
 /public/gemini-runtime/
 /public/background-runtime/
+/public/ffmpeg/
+/public/avif/
+/public/pptx/
+/audit-utility.json

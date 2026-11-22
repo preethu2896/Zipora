@@ -23,7 +23,7 @@ export function ToolIntro({ slug }: { slug: string }) {
 
 export function ToolSections({ slug }: { slug: string }) {
   const tool = toolInfo(slug);
-  const guidance = toolGuidance[tool.slug];
+  const guidance = toolGuidance[tool.slug] ?? { heading: `Working with ${tool.name}`, example: `${tool.description} Keep your original file and check the downloaded result before sharing it.` };
   const related = tool.related.map(toolInfo);
   const path = `/${tool.slug}/`;
   const applicationId = absoluteUrl(`${path}#application`);

@@ -268,3 +268,18 @@ body .zipora-home .home-feature-caption small { margin-top:6px; font-size:14px; 
 }
 body .zipora-home .home-intro .home-primary { min-height:52px; min-width:176px; }
 .home-directory-search { margin-top:20px; }
+
+/* Native folders keep every canonical tool link discoverable without an endless directory. */
+.zipora-home .tool-folder{border:1px solid var(--home-line);border-radius:16px;background:var(--home-card);overflow:hidden;margin-top:12px;scroll-margin-top:90px}
+.zipora-home .tool-folder>summary{display:flex;align-items:center;gap:16px;cursor:pointer;list-style:none;padding:22px;min-height:88px}
+.zipora-home .tool-folder>summary::-webkit-details-marker{display:none}
+.zipora-home .tool-folder>summary>span{flex:1;min-width:0}
+.zipora-home .tool-folder>summary h3{font-size:20px;margin:0 0 4px}
+.zipora-home .tool-folder>summary small{font-size:13px;color:var(--home-muted)}
+.zipora-home .tool-folder>summary>svg:last-child{transition:transform 180ms ease-out}
+.zipora-home .tool-folder[open]>summary>svg:last-child{transform:rotate(180deg)}
+.zipora-home .tool-folder>summary:hover{background:var(--home-hover)}
+.zipora-home .tool-folder>summary:focus-visible{outline:2px solid var(--home-ink);outline-offset:-4px;border-radius:16px}
+.zipora-home .tool-folder .home-tool-list{padding:0 18px 18px;margin-top:0}
+@media(max-width:560px){.zipora-home .tool-folder>summary{padding:18px;gap:12px}.zipora-home .tool-folder>summary h3{font-size:18px}.zipora-home .tool-folder>summary small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.zipora-home .tool-folder>summary>svg:last-child{transition:none}}

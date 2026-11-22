@@ -1,5 +1,6 @@
 import { tools as existingTools } from './tool-catalog';
 import { toolGuidance } from './tool-guidance';
+import { utilityInfo } from './utility-catalog';
 export type Faq={question:string;answer:string};
 export type ToolInfo={slug:string;name:string;group:'PDF Tools'|'Image Tools'|'Other Tools';title:string;h1:string;description:string;cardDescription:string;steps:[string,string][];faqs:Faq[];related:string[]};
 type Detail={steps:[string,string][];facts:[string,string,string];questions:[string,string,string]};
@@ -189,6 +190,8 @@ const cardDescriptions:Record<string,string>={
 };
 export const siteTools:ToolInfo[]=existingTools.map(tool=>{
  const original=tool.href.replaceAll('/',''),slug=original==='image-resizer'?'resize-image':original,detail=details[slug];
+ const utility=utilityInfo(slug);
+ if(utility)return {slug,name:utility.name,group:utility.family==='pdf'?'PDF Tools':utility.family==='image'?'Image Tools':'Other Tools',title:`${utility.name} Online Free | Zipora`,h1:`${utility.name} Online Free`,description:utility.description,cardDescription:utility.description,steps:[['Choose your input','Select supported files or enter text. Files stay on your device.'],['Set your options',utility.description],['Generate and review','Process your files, review the result, and download a separate copy.']],faqs:[{question:`Does ${utility.name} use AI or upload my files?`,answer:'No. Processing runs in your browser using deterministic image, document or media operations. Processing libraries may download when first needed; your files are not uploaded.'},{question:'What are the limits?',answer:'Use up to 20 files and 100 MB combined. Media clips are limited to five minutes, with shorter limits for memory-heavy operations. Output is limited to 200 MB. Individual tools show more specific constraints.'},{question:'Will the output match my original exactly?',answer:'Conversions can change quality, metadata, layout, or interactive features. Keep the original and review your result before sharing. No OCR, generated images, or automatic subject detection is used.'}],related:utility.family==='pdf'?['merge-pdf','split-pdf','compress-pdf']:utility.family==='image'?['resize-image','crop-image','image-compressor']:['video-compressor','video-converter','audio-converter']};
  const name=slug==='resize-image'?'Resize Image':tool.name.replace(/ (\d+) KB/,' $1KB');
  const h1=toolHeadings[slug] ?? `${name} Online Free`;
  const guidance=toolGuidance[slug];

@@ -11,7 +11,7 @@ import { SponsorFrameList } from '@/components/sponsor-frame-list';
 import { siteTools, toolInfo } from '@/lib/site-content';
 
 export const metadata = {
-  ...pageMetadata('/', 'Zipora — Free Online PDF, Image and QR Tools', 'Explore 42 free PDF, image, video, QR and text tools. Merge, compress and convert files in your browser without signup or file uploads.'),
+  ...pageMetadata('/', 'Zipora — Free Online PDF, Image and QR Tools', 'Explore free PDF, image, video, QR and text tools. Merge, compress and convert files in your browser without signup or file uploads.'),
   title: 'Free Online PDF, Image, Video and QR Tools | Zipora',
 };
 
@@ -43,14 +43,14 @@ const tasks = [
 ] as const;
 
 const steps = [
-  ['Choose a tool', 'Pick any of the 42 tools. No signup needed.'],
+  ['Choose a tool', 'Pick any of the tools. No signup needed.'],
   ['Drop your file', 'It processes in your browser. Nothing uploads.'],
   ['Download the result', 'Save the result. Your original stays untouched.'],
 ];
 
 const questions = [
   ['Do my files leave my device?', 'No. Your files are processed in your browser and never uploaded to a file-processing server.'],
-  ['Do I need an account?', 'No. All 42 tools are free to use without signing up.'],
+  ['Do I need an account?', 'No. All tools are free to use without signing up.'],
   ['Does Zipora add a watermark?', 'Zipora adds no watermark to your downloads. Watermark PDF lets you add your own text or image when you choose to.'],
   ['Can I use Zipora on my phone?', 'Use a current mobile browser. Large files depend on your device’s memory, and some video tools work best in desktop Chrome or Edge.'],
   ['Will Zipora change my original file?', 'No. Download the result as a separate file.'],
@@ -77,7 +77,7 @@ export default function Home() {
 
         <section className="home-block home-featured" aria-labelledby="popular-tools">
           <h2 id="popular-tools">Popular tools</h2>
-          <div className="home-popular home-pair-grid">{popular.map(([slug, subtitle]) => <Link href={`/${slug}/`} key={slug}>
+          <div className="home-popular home-pair-grid">{popular.map(([slug, subtitle]) => <Link prefetch={false} href={`/${slug}/`} key={slug}>
             <div className="home-feature-art">
               <img src={`/popular-tools/${slug}.webp`} width={960} height={640} alt="" loading="lazy"/>
             </div>
@@ -94,7 +94,7 @@ export default function Home() {
           <div className="home-pair-grid">{free.map(([slug, limit]) => {
             const tool = toolInfo(slug);
             return <article className="home-panel" key={slug}>
-              <h3><Link href={`/${slug}/`}>{tool.name}</Link></h3>
+              <h3><Link prefetch={false} href={`/${slug}/`}>{tool.name}</Link></h3>
               <p>{tool.cardDescription}</p><p><strong>Free:</strong> {limit}</p>
             </article>;
           })}</div>
@@ -105,7 +105,7 @@ export default function Home() {
           <h2>Popular tasks</h2>
           <div className="home-task-grid">{tasks.map(([title, slugs]) => <section key={title}>
             <h3>{title}</h3>
-            <ul>{slugs.map(slug => <li key={slug}><Link href={`/${slug}/`}>{toolInfo(slug).name}</Link></li>)}</ul>
+            <ul>{slugs.map(slug => <li key={slug}><Link prefetch={false} href={`/${slug}/`}>{toolInfo(slug).name}</Link></li>)}</ul>
           </section>)}</div>
         </section>
 
@@ -130,6 +130,7 @@ export default function Home() {
       </main>
       <SiteFooter textWordmark/>
     </div>
-    <JsonLd data={{ '@context': 'https://schema.org', ...webPageSchema('/', 'Zipora — Free PDF, image and QR tools', '42 free browser-based tools for PDFs, images, QR codes and JSON. No signup or file uploads.') }}/>
+    <JsonLd data={{ '@context':'https://schema.org', '@type':'ItemList', name:'Zipora tools', numberOfItems:siteTools.length, itemListElement:siteTools.map((tool,i)=>({'@type':'ListItem',position:i+1,name:tool.name,url:`https://www.zipora.online/${tool.slug}/`})) }}/>
+    <JsonLd data={{ '@context': 'https://schema.org', ...webPageSchema('/', 'Zipora — Free PDF, image and QR tools', 'free browser-based tools for PDFs, images, QR codes and JSON. No signup or file uploads.') }}/>
   </div>;
 }

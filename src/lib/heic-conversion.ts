@@ -22,7 +22,7 @@ type Decoder = { heicTo(options: { blob: Blob; type: 'bitmap' }): Promise<ImageB
 const decoderUrl = '/heic/decoder.mjs';
 let decoder: Promise<Decoder> | undefined;
 
-export async function convertHeic(file: File, quality: number) {
+export async function convertHeic(file: File, quality: number, format: 'image/jpeg' | 'image/png' = 'image/jpeg') {
   decoder ??= import(/* webpackIgnore: true */ decoderUrl).catch(() => {
     decoder = undefined;
     throw new Error('The HEIC decoder could not load. Reload the page and try again.');
@@ -47,7 +47,7 @@ export async function convertHeic(file: File, quality: number) {
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, width, height);
     ctx.drawImage(image, 0, 0);
-    return { blob: await canvasBlob(canvas, 'image/jpeg', quality), width, height };
+    return { blob: await canvasBlob(canvas, format, quality), width, height };
   } finally {
     canvas.width = canvas.height = 0;
     image.close();

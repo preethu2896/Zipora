@@ -2,7 +2,7 @@
 import { createContext,useContext,useState,type ReactNode } from 'react';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
-import { siteTools } from '@/lib/site-content';
+import { siteTools } from '@/lib/tool-summaries';
 const SearchContext=createContext({query:'',setQuery:(_query:string)=>{}});
 export function ToolSearchProvider({children}:{children:ReactNode}){const [query,setQuery]=useState('');return <SearchContext.Provider value={{query,setQuery}}>{children}</SearchContext.Provider>;}
 export const useToolSearch=()=>useContext(SearchContext);

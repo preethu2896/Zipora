@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { BookOpen, FileText, House, Image, Menu, Moon, Plus, Search, Sun, Wrench, X } from 'lucide-react';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { siteTools } from '@/lib/site-content';
+import { siteTools } from '@/lib/tool-summaries';
 import { useToolSearch } from './tool-search';
 
 const groups = [['PDF Tools', FileText], ['Image Tools', Image], ['Other Tools', Wrench]] as const;
@@ -88,7 +88,7 @@ export function HomeHeader({ toolPath, companyPath }: { toolPath?: string; compa
     data-navigation={isInnerPage ? 'page' : pastHero ? 'floating' : 'hero'}>
     <div className="home-sidebar-top">
       <Link href={isInnerPage ? '/' : '#top'} className="home-wordmark zipora-brand-lockup" onClick={close}>
-        <img src="/logo.png" width={32} height={32} alt=""/>Zipora
+        <img src="/logo-small.webp" width={32} height={32} alt=""/>Zipora
       </Link>
       <nav className="home-quick-navigation" aria-label="Quick links">
         <Link href="/#popular-tools" onClick={close}>Explore</Link>

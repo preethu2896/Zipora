@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { HomeSearch } from './home-header';
-import { ArrowRight, FileText, Image, Wrench } from 'lucide-react';
-import { siteTools } from '@/lib/site-content';
+import { ArrowRight, ChevronDown, Folder, FileText, Image, Wrench } from 'lucide-react';
+import { siteTools } from '@/lib/tool-summaries';
 import { useToolSearch } from './tool-search';
 
 
@@ -62,20 +62,20 @@ export default function ToolDirectory({ newest }: { newest: string[] }) {
     <div className="home-heading"><h2>PDF, Image &amp; Video Tools</h2>
       <span className="home-tag" role="status">{shown.length} {shown.length === 1 ? 'tool' : 'tools'}{term ? ' found' : ''}</span>
     </div>
-    <p className="home-section-copy">All-in-one free toolkit: no watermark, no sign-up. Files are processed on your device.</p>
+    <p className="home-section-copy">Choose a folder to explore its tools, or search for a task. Free, no sign-up, processed on your device.</p>
     <div className="home-directory-search"><HomeSearch/></div>
     {groups.map(([group, id, Icon]) => {
       const tools = shown.filter(tool => tool.group === group);
       if (!tools.length) return null;
-      return <section className="home-tool-group" id={id} key={group}>
-        <h3>{group} <span>{tools.length}</span></h3>
+      return <details className="home-tool-group tool-folder" id={id} key={`${group}-${Boolean(term)}`} open={term ? true : undefined}>
+        <summary><Folder size={24} aria-hidden="true"/><span><h3>{group}</h3><small>{tools.length} tools · {group === 'PDF Tools' ? 'Convert, compress and organize documents' : group === 'Image Tools' ? 'Resize, convert and edit images' : 'Video, audio, QR and text utilities'}</small></span><ChevronDown size={20} aria-hidden="true"/></summary>
         <div className="home-tool-list">{tools.map(tool => {
           const target = /^compress-(pdf|image)-to-(\d+)kb$/.exec(tool.slug);
           const [before, after] = examples[tool.slug] ?? [
             target?.[1] === 'pdf' ? 'PDF' : 'Image',
-            `${target?.[2]} KB target`,
+            target ? `${target[2]} KB target` : 'Ready to download',
           ];
-          return <Link href={`/${tool.slug}/`} onClick={() => setQuery('')} className="tool-link" key={tool.slug}>
+          return <Link prefetch={false} href={`/${tool.slug}/`} onClick={() => setQuery('')} className="tool-link" key={tool.slug}>
             <div className="home-card-top"><span className="home-icon"><Icon size={20} aria-hidden="true"/></span>
               {newest.includes(tool.slug) && <span className="home-tag home-new">New</span>}
             </div>
@@ -83,7 +83,7 @@ export default function ToolDirectory({ newest }: { newest: string[] }) {
             <div className="home-transform"><span>{before}</span><ArrowRight size={16} aria-hidden="true"/><strong>{after}</strong></div>
           </Link>;
         })}</div>
-      </section>;
+      </details>;
     })}
     {!shown.length && <p className="home-empty">No tools match “{query}”. Try a tool name or clear your search.</p>}
   </section>;

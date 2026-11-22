@@ -110,3 +110,20 @@ Third-party notices: /models/onnxruntime/ThirdPartyNotices.txt
 Mediabunny 1.65.2 (MPL-2.0)
 License: /licenses/mediabunny/LICENSE
 Corresponding source: https://registry.npmjs.org/mediabunny/-/mediabunny-1.65.2.tgz
+
+Utility processing runtimes (loaded only when requested)
+FFmpeg WebAssembly core 0.12.10 (GPL-2.0-or-later)
+License: /licenses/ffmpeg/COPYING.GPLv2
+Package metadata: /ffmpeg/core-package.json
+Corresponding source and reproducible build recipes:
+https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v0.12.10
+Upstream FFmpeg and codec dependencies are listed in that build repository.
+FFmpeg JS wrapper (@ffmpeg/ffmpeg 0.12.15): MIT
+License: /licenses/ffmpeg/wrapper-LICENSE
+https://github.com/ffmpegwasm/ffmpeg.wasm
+Geist font (SIL Open Font License): /ffmpeg/Geist-LICENSE.txt
+
+@jsquash/avif 2.1.1 (Apache-2.0): /avif/LICENSE
+Source and codec dependency notices: https://github.com/jamsinclair/jSquash/tree/main/packages/avif
+PptxGenJS 4.0.1 (MIT): /pptx/LICENSE
+https://github.com/gitbrent/PptxGenJS

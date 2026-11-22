@@ -1,0 +1,12 @@
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/popular-tools/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/logo-small.webp
+  Cache-Control: public, max-age=86400
+/wordmark-small.webp
+  Cache-Control: public, max-age=86400
+/ffmpeg/*
+  Cache-Control: public, max-age=86400
+/avif/*
+  Cache-Control: public, max-age=86400

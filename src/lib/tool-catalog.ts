@@ -1,4 +1,5 @@
 import { extraTools } from './extra-tools';
+import { utilityTools } from './utility-catalog';
 export const tools = [
   { href: '/video-compressor/', name: 'Video Compressor', description: 'Reduce video size and save an MP4.' },
   { href: '/remove-background/', name: 'Remove Background', description: 'Make an image background transparent.' },
@@ -28,4 +29,5 @@ export const tools = [
   { href: '/url-encoder/', name: 'URL Encoder / Decoder', description: 'Percent-encode or decode URLs and query values.' },
   { href: '/uuid-generator/', name: 'UUID Generator', description: 'Generate random version 4 UUIDs.' },
   ...extraTools.map(tool=>({href:tool.slug==='image-resizer'?'/resize-image/':`/${tool.slug}/`,name:tool.slug==='image-resizer'?'Resize Image':tool.title,description:tool.description})),
+  ...utilityTools.map(tool=>({href:`/${tool.slug}/`,name:tool.name,description:tool.description})),
 ];
