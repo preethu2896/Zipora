@@ -139,3 +139,10 @@ Initial expansion audit completed locally. Existing sponsor booking configuratio
 The homepage tool directory uses three collapsed native folders, with all tool links retained in server-rendered HTML. Searching opens matching folders. No individual tool title, description, canonical URL or structured data was changed by the folder update.
 
 Shared discovery updates include a homepage ItemList with all tools, explicit AI-search crawler rules, an expanded factual llms.txt and sitemap coverage. Removed artificial build-time last-modified values from sitemap entries. These changes support discovery; indexing, rankings and AI citations are not guaranteed.
+
+## Production verification
+Commit 8e0e311 deployed successfully through GitHub Actions run 45022112121. Its install/test, build, sponsor configuration, Cloudflare Pages deployment and public sponsor-page checks all passed.
+
+Live checks passed for collapsed/searchable folders at desktop and phone widths, public-page SEO and structured data, all 12 blog/article pages, new tool screens, and an actual Image Size Checker download. The sponsor form returned HTTP 201 and opened Dodo's real checkout session for Zipora Sponsor Frame. Dodo localized to INR; selecting USD showed a total of $30.00. No payment details were entered and no payment was submitted. Unpaid smoke-test holds expire automatically after 30 minutes; no paid sponsor was published or emailed by this check.
+
+Smoke tests handle counted form labels, Dodo's buy-to-session redirect and localized checkout currency. An existing unpaid session can be reused via ZIPORA_EXISTING_CHECKOUT_URL to avoid further holds. The production smoke test requires explicit ZIPORA_LIVE_SMOKE=1 opt-in.
