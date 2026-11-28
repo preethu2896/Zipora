@@ -4,7 +4,7 @@ import { absoluteUrl, contactEmail } from './site-url';
 export const siteDescription = 'Free browser-based PDF, image and QR tools. Merge, split, compress, resize and convert files without signup or file uploads.';
 export const organizationId = absoluteUrl('/#organization');
 export const websiteId = absoluteUrl('/#website');
-export const socialImage = { url: absoluteUrl('/social-card.png'), width: 1735, height: 906, alt: 'Zipora — Every file tool you need. 132 free tools for PDFs, images and videos. Files stay on your device.' };
+export const socialImage = { url: absoluteUrl('/zipora-social-2026-11.png'), width: 1735, height: 906, alt: 'Zipora — Every file tool you need. 132 free tools for PDFs, images and videos. Files stay on your device.' };
 
 export function pageMetadata(path: string, title: string, description: string, article?: { publishedTime: string; modifiedTime: string }): Metadata {
   const url = absoluteUrl(path);
