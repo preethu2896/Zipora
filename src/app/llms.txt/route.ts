@@ -1,8 +1,41 @@
 import { removeBgArticle } from '@/lib/remove-bg-article';
 import { blogPosts, checkedDate } from '@/lib/blog';
 import { siteTools } from '@/lib/site-content';
+import { toolGuidance } from '@/lib/tool-guidance';
+import { utilityInfo } from '@/lib/utility-catalog';
 import { absoluteUrl, contactEmail } from '@/lib/site-url';
 export const dynamic = 'force-static';
+
+const toolGroups = ['PDF and document tools', 'Image tools', 'Video, audio and GIF tools', 'Other utilities'] as const;
+
+const commonQuestions: Readonly<Record<string, string>> = {
+  'merge-pdf': 'How can I combine PDF files without uploading them?',
+  'compress-pdf-to-200kb': 'How do I compress a PDF to 200 KB?',
+  'compress-image-to-50kb': 'How can I make a JPG smaller than 50 KB?',
+  'jpg-to-pdf': 'How do I turn multiple JPGs into one PDF?',
+  'heic-to-jpg': 'How can I convert iPhone HEIC photos to JPG?',
+  'remove-background': 'How can I remove an image background without uploading it?',
+  'video-compressor': 'How can I make an MP4 smaller without uploading it?',
+  'qr-code-generator': 'How can I turn a website link into a static QR code?',
+};
+
+function discoveryGroup(tool: (typeof siteTools)[number]): (typeof toolGroups)[number] {
+  if (tool.group === 'PDF Tools') return 'PDF and document tools';
+  if (tool.group === 'Image Tools') return 'Image tools';
+  if (utilityInfo(tool.slug)?.family === 'media' || tool.slug === 'video-compressor' || tool.slug === 'gemini-video-watermark-remover') {
+    return 'Video, audio and GIF tools';
+  }
+  return 'Other utilities';
+}
+
+function discoveryEntry(tool: (typeof siteTools)[number]) {
+  const utility = utilityInfo(tool.slug);
+  const task = toolGuidance[tool.slug]?.heading ?? tool.description.split(/[.;]/, 1)[0];
+  const question = commonQuestions[tool.slug] ?? `How can I ${task.charAt(0).toLowerCase()}${task.slice(1).replace(/[?.!]$/, '')}?`;
+  const faq = utility ? undefined : tool.faqs[0];
+  const detail = faq && faq.question !== question ? ` Related question: ${faq.question} ${faq.answer.replace(/\s+/g, ' ')}` : '';
+  return `- [${tool.name}](${absoluteUrl(`/${tool.slug}/`)}): ${question} ${tool.description}${detail}`;
+}
 
 export function GET() {
   const text = [
@@ -13,8 +46,11 @@ export function GET() {
     `Tool count: ${siteTools.length}. Use each canonical tool page for current inputs, options and limits.`,
     `Sitemap: ${absoluteUrl('/sitemap.xml')}`,
     'The homepage directory groups tools into expandable PDF, image and other folders. Every tool still has its own indexable URL.', '',
-    '## Live tools',
-    ...siteTools.map(t => `- [${t.name}](${absoluteUrl(`/${t.slug}/`)}): ${t.description}`), '',
+    ...toolGroups.flatMap(group => [
+      `## ${group}`,
+      ...siteTools.filter(tool => discoveryGroup(tool) === group).map(discoveryEntry),
+      '',
+    ]),
     '## Comparisons and educational content',
     `- [Compare file workflows](${absoluteUrl('/compare/')}): Supported tasks, processing and availability.`,
     `- [Zipora vs iLovePDF](${absoluteUrl('/compare/zipora-vs-ilovepdf/')}): Local PDF tasks versus a broader PDF suite.`,
