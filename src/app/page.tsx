@@ -35,7 +35,8 @@ const free = [
 ];
 
 const tasks = [
-  ['Compress a file', ['compress-pdf-to-100kb', 'compress-image-to-20kb', 'video-compressor']],
+  ['Fit a file-size limit', ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'compress-image-to-20kb', 'compress-image-to-50kb']],
+  ['Compress a video', ['video-compressor']],
   ['Remove a background or mark', ['remove-background', 'gemini-watermark-remover']],
   ['Convert a file', ['jpg-to-pdf', 'png-to-jpg', 'webp-to-jpg', 'heic-to-jpg']],
   ['Edit a PDF', ['merge-pdf', 'split-pdf', 'rotate-pdf', 'protect-pdf']],
